@@ -1,0 +1,774 @@
+/* ==========================================================================
+   GoodPlace 에디토리얼 여행 블로그 페이지 스타일 (blog.css)
+   히어로 커버, 코스 타임라인, 5개 여행 챕터, 스냅 갤러리, 라이트박스, 인쇄
+   ========================================================================== */
+
+.blog-section {
+  padding-bottom: 64px;
+}
+
+/* 1. 블로그 풀-블리드 히어로 커버 */
+.blog-hero {
+  position: relative;
+  min-height: 490px;
+  display: flex;
+  align-items: flex-end;
+  color: #ffffff;
+  background-color: #1f2d38;
+  overflow: hidden;
+}
+
+.blog-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76);
+  transform: scale(1.01);
+}
+
+.blog-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 22, 28, 0.25) 0%,
+    rgba(16, 22, 28, 0.45) 45%,
+    rgba(16, 22, 28, 0.88) 100%
+  );
+}
+
+.blog-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--gp-article-width);
+  margin: 0 auto;
+  padding: 96px 24px 48px;
+}
+
+.blog-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(212, 101, 63, 0.92);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 18px;
+}
+
+.blog-main-title {
+  margin: 0 0 16px;
+  font-family: var(--gp-font-serif);
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.blog-subtitle {
+  margin: 0 0 26px;
+  font-size: 1.06rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 680px;
+  word-break: keep-all;
+}
+
+.blog-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.blog-meta-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.blog-meta-dot {
+  opacity: 0.5;
+}
+
+.blog-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blog-action-btn {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.blog-action-btn:hover,
+.blog-action-btn.active {
+  background: var(--gp-accent);
+  border-color: var(--gp-accent);
+}
+
+/* 2. 코스 동선 네비게이션 바 */
+.course-nav-wrap {
+  background: var(--gp-surface);
+  border-bottom: 1px solid var(--gp-border);
+  position: sticky;
+  top: var(--gp-header-h);
+  z-index: 700;
+  box-shadow: 0 4px 14px rgba(30, 36, 43, 0.04);
+}
+
+.course-nav-inner {
+  max-width: var(--gp-max-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.course-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.course-nav-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gp-ink-light);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.course-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--gp-bg);
+  border: 1px solid var(--gp-border);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--gp-ink);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.course-pill:hover {
+  border-color: var(--gp-accent);
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
+}
+
+.course-pill-num {
+  font-family: 'Plus Jakarta Sans', var(--gp-font-sans);
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--gp-accent);
+}
+
+/* 3. 블로그 본문 컨테이너 */
+.blog-article-container {
+  max-width: var(--gp-article-width);
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+
+/* 프롤로그 & 여행지 요약 카드 */
+.blog-prologue {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-lg);
+  padding: 36px 38px;
+  margin-bottom: 48px;
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.prologue-label {
+  margin: 0 0 10px;
+  font-family: 'Plus Jakarta Sans', var(--gp-font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gp-teal);
+}
+
+.prologue-title {
+  margin: 0 0 18px;
+  font-family: var(--gp-font-serif);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.prologue-text {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  color: var(--gp-ink);
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.destination-facts {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--gp-border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.fact-box {
+  background: var(--gp-bg);
+  border-radius: var(--gp-radius-sm);
+  padding: 12px 14px;
+}
+
+.fact-label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--gp-ink-light);
+  margin-bottom: 4px;
+}
+
+.fact-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--gp-ink);
+}
+
+/* 4. 여행 챕터 카드 (5개 인기 명소) */
+.blog-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.chapter-card {
+  scroll-margin-top: 138px;
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.chapter-header {
+  padding: 32px 38px 22px;
+}
+
+.chapter-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chapter-badge {
+  font-family: 'Plus Jakarta Sans', var(--gp-font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--gp-ink);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.chapter-time {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gp-accent);
+  background: var(--gp-accent-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.chapter-theme {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gp-teal);
+  background: var(--gp-teal-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.chapter-title {
+  margin: 0 0 6px;
+  font-family: var(--gp-font-serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.chapter-mood {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--gp-ink-light);
+}
+
+/* 챕터 사진 영역 */
+.chapter-photo-wrap {
+  position: relative;
+  margin: 0;
+  background: #ece6de;
+}
+
+.chapter-main-photo-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-main-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.chapter-main-photo-btn:hover .chapter-main-photo {
+  transform: scale(1.025);
+}
+
+.photo-zoom-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(18, 22, 28, 0.72);
+  color: #fff;
+  font-size: 0.76rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.chapter-photo-caption {
+  padding: 10px 38px;
+  background: var(--gp-bg);
+  border-top: 1px solid var(--gp-border);
+  border-bottom: 1px solid var(--gp-border);
+  font-size: 0.8rem;
+  color: var(--gp-ink-light);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 추가 서브 사진 스트립 */
+.chapter-sub-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 14px 38px 0;
+}
+
+.sub-photo-btn {
+  border: none;
+  padding: 0;
+  border-radius: var(--gp-radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #ece6de;
+  aspect-ratio: 16 / 10;
+}
+
+.sub-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sub-photo-btn:hover img {
+  transform: scale(1.05);
+}
+
+/* 챕터 본문 스토리 */
+.chapter-body {
+  padding: 28px 38px 34px;
+}
+
+.chapter-paragraph {
+  margin: 0 0 18px;
+  font-size: 1.02rem;
+  line-height: 1.92;
+  color: var(--gp-ink);
+  word-break: keep-all;
+}
+
+.chapter-quote {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-left: 4px solid var(--gp-accent);
+  background: var(--gp-bg);
+  border-radius: 0 var(--gp-radius-sm) var(--gp-radius-sm) 0;
+  font-family: var(--gp-font-serif);
+  font-size: 0.98rem;
+  color: var(--gp-ink);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+.chapter-quote-title {
+  display: block;
+  font-family: var(--gp-font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gp-accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+/* 실용 여행 팁 & 지도/출처 링크 */
+.chapter-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  padding: 18px;
+  background: var(--gp-bg);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+}
+
+.tip-item {
+  font-size: 0.86rem;
+}
+
+.tip-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gp-ink-light);
+  margin-bottom: 3px;
+}
+
+.tip-value {
+  font-weight: 600;
+  color: var(--gp-ink);
+}
+
+.chapter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.chapter-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gp-border);
+  background: var(--gp-surface);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--gp-ink-muted);
+  transition: all 0.2s ease;
+}
+
+.chapter-ext-link:hover {
+  border-color: var(--gp-teal);
+  color: var(--gp-teal);
+  background: var(--gp-teal-soft);
+}
+
+/* 5. 여행지 스냅 갤러리 */
+.blog-gallery-section {
+  margin-top: 60px;
+}
+
+.blog-sub-heading {
+  margin: 0 0 8px;
+  font-family: var(--gp-font-serif);
+  font-size: 1.55rem;
+}
+
+.blog-sub-desc {
+  margin: 0 0 24px;
+  color: var(--gp-ink-muted);
+  font-size: 0.94rem;
+}
+
+.snap-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.snap-card {
+  position: relative;
+  border: none;
+  padding: 0;
+  border-radius: var(--gp-radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #e9e2d8;
+  aspect-ratio: 4 / 3;
+}
+
+.snap-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.snap-card:hover img {
+  transform: scale(1.06);
+}
+
+.snap-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(180deg, transparent, rgba(16, 22, 28, 0.78));
+  color: #fff;
+  font-size: 0.78rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 6. 에필로그 & 5대 명소 요약표 */
+.blog-epilogue {
+  margin-top: 56px;
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-lg);
+  padding: 36px 38px;
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.itinerary-table-wrap {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.itinerary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.itinerary-table th,
+.itinerary-table td {
+  padding: 13px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--gp-border);
+}
+
+.itinerary-table th {
+  background: var(--gp-bg);
+  font-size: 0.8rem;
+  color: var(--gp-ink-muted);
+  font-weight: 700;
+}
+
+.itinerary-table td a {
+  color: var(--gp-teal);
+  font-weight: 600;
+}
+
+.itinerary-table td a:hover {
+  text-decoration: underline;
+}
+
+.epilogue-footer-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* 7. 사진 확대 라이트박스 모달 */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 16, 21, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 2;
+  max-width: min(1040px, 92vw);
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-figure img {
+  max-width: 84vw;
+  max-height: 74vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+  background: #141920;
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  text-align: center;
+  color: #fff;
+}
+
+.lightbox-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.lightbox-credit {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: var(--gp-accent);
+  border-color: var(--gp-accent);
+}
+
+/* ==========================================================================
+   반응형 & 인쇄 스타일
+   ========================================================================== */
+@media (max-width: 720px) {
+  .blog-hero {
+    min-height: 410px;
+  }
+  .blog-prologue,
+  .blog-epilogue {
+    padding: 24px 20px;
+  }
+  .chapter-header,
+  .chapter-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .chapter-photo-caption,
+  .chapter-sub-photos {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .destination-facts,
+  .chapter-tips-grid {
+    grid-template-columns: 1fr;
+  }
+  .snap-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lightbox-nav {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .course-nav-wrap,
+  .blog-action-bar,
+  .epilogue-footer-actions,
+  .floating-top-btn,
+  .site-footer,
+  .photo-zoom-hint {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .chapter-card,
+  .blog-prologue,
+  .blog-epilogue {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
